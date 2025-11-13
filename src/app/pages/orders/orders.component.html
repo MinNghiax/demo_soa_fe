@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <h2>Orders Management</h2>
+
+  <button class="btn btn-primary mt-3" (click)="addOrder()">+ Add Order</button>
+
+  <table class="table table-bordered table-striped mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Product</th>
+        <th>Amount</th>
+        <th width="160">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.id }}</td>
+        <td>{{ o.userId }}</td>
+        <td>{{ o.product }}</td>
+        <td>{{ o.amount }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="editOrder(o)">Edit</button>
+          <button class="btn btn-danger btn-sm ms-1" (click)="deleteOrder(o.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-order-modal
+  *ngIf="showModal"
+  [visible]="showModal"
+  [order]="selectedOrder"
+  (onSave)="saveOrder($event)"
+  (onClose)="close()">
+</app-order-modal>
+
+
+</div>

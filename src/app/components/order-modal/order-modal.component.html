@@ -1,0 +1,30 @@
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);" *ngIf="visible">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ order.id ? 'Update Order' : 'Add Order' }}</h5>
+        <button class="btn-close" (click)="hide()"></button>
+      </div>
+
+      <div class="modal-body">
+        
+        <label>User ID:</label>
+        <input type="number" [(ngModel)]="order.userId" class="form-control">
+
+        <label class="mt-2">Product:</label>
+        <input type="text" [(ngModel)]="order.product" class="form-control">
+
+        <label class="mt-2">Amount:</label>
+        <input type="number" [(ngModel)]="order.amount" class="form-control">
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="hide()">Cancel</button>
+        <button class="btn btn-primary" (click)="save()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<h2>Users Management</h2>
+
+<button class="btn btn-primary mb-3" (click)="openAdd()">+ Add User</button>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th><th>Username</th><th>Email</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{u.id}}</td>
+      <td>{{u.username}}</td>
+      <td>{{u.email}}</td>
+      <td>
+        <button class="btn btn-warning btn-sm me-2" (click)="openEdit(u)">Edit</button>
+        <button class="btn btn-danger btn-sm" (click)="delete(u.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<app-user-modal
+  *ngIf="showModal"
+  [user]="selectedUser"
+  (saved)="onSaved()"
+  (close)="closeModal()">
+</app-user-modal>
+
