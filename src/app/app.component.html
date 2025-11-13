@@ -1,10 +1,28 @@
 <nav class="navbar navbar-dark bg-dark px-3">
-  <a class="navbar-brand text-white" routerLink="/">SOA System</a>
+  <a class="navbar-brand text-white" routerLink="/home">SOA System</a>
 
-  <div>
-    <a routerLink="/" class="btn btn-outline-light me-2">Home</a>
-    <a routerLink="/users" class="btn btn-outline-light me-2">Users</a>
-    <a routerLink="/orders" class="btn btn-outline-light">Orders</a>
+  <div class="d-flex align-items-center">
+
+    <!-- Chỉ hiện menu khi đã đăng nhập -->
+    <ng-container *ngIf="isLoggedIn(); else guestLinks">
+
+      <a routerLink="/home" class="btn btn-outline-light me-2">Home</a>
+      <a routerLink="/users" class="btn btn-outline-light me-2">Users</a>
+      <a routerLink="/orders" class="btn btn-outline-light me-2">Orders</a>
+
+      <span class="text-white me-3">
+        Hello, {{ getUser()?.username }}
+      </span>
+
+      <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <!-- Links dành cho khách (chưa đăng nhập) -->
+    <ng-template #guestLinks>
+      <a routerLink="/login" class="btn btn-outline-info me-2">Login</a>
+      <a routerLink="/register" class="btn btn-outline-success">Register</a>
+    </ng-template>
+
   </div>
 </nav>
 
